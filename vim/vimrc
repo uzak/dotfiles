@@ -126,8 +126,8 @@ set background=light
 set number
 set spelllang=en_us,de_at,sk,es
 
-colorscheme paramount
-" colorscheme zellner
+" colorscheme paramount
+colorscheme zellner
 " colorscheme quiet
 " colorscheme morning
 

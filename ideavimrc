@@ -4,24 +4,76 @@ set clipboard+=ideaput
 set ideajoin
 set smartcase
 set hlsearch
+set number
+set surround        " ys{motion}{char} to surround a region with a pair of characters, cs{old}{new} change surrounding, ds{char} to delete surrounding (pip: vim-surround)
+set commentary
+set sneak           " s{char}{char} to jump to a location specified by two characters (pip: vim-sneak)
 
-nmap ]c <Action>(VcsShowNextChangeMarker)
-nmap [c <Action>(VcsShowPrevChangeMarker)
 
-nmap gb <Action>(Back)
-nmap gf <Action>(Forward)
+" Better line navigation (respect wrapped lines)
+nnoremap j gj
+nnoremap k gk
 
-nmap <leader>s <Action>(ShowUsages)
-nmap <leader>u <Action>(FindUsages)
+" Faster window navigation
 
-nmap <TAB> <Action>(NextTab)
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
 
-" set clipboard+=ideaput
+" Don't lose selection when indenting
 
-" center current search result
-nmap n nzz
-nmap N Nzz
+vnoremap > >gv
+vnoremap < <gv
 
-" nmap <tab> <C-w><C-w>
 
-" set clipboard^=ideaput
+" Move lines up/down
+
+nnoremap <A-j> :m .+1<CR>==
+nnoremap <A-k> :m .-2<CR>==
+vnoremap <A-j> :m '>+1<CR>gv=gv
+vnoremap <A-k> :m '<-2<CR>gv=gv
+
+
+" Clear search highlight
+nnoremap <leader>h :nohlsearch<CR>
+
+
+" Tab navigation
+nnoremap <A-l> :action NextTab<CR>
+nnoremap <A-h> :action PreviousTab<CR>
+nnoremap <C-w> :action CloseContent<CR>
+
+
+" Make sure paging up/down works
+nnoremap <C-f> <C-f>
+nnoremap <C-b> <C-b>
+
+
+nnoremap <A-b> :action Back<CR>
+nnoremap <A-f> :action Forward<CR>
+
+
+" code nav
+
+
+nnoremap gd :action GotoDeclaration<CR>
+nnoremap gi :action GotoImplementation<CR>
+nnoremap gu :action FindUsages<CR>
+
+
+
+nnoremap K :action QuickJavaDoc<CR>
+nnoremap <leader>k :action ParameterInfo<CR>
+nnoremap <leader>gd :action Compare.LastVersion<CR>
+nnoremap <leader>gh :action Vcs.ShowTabbedFileHistory<CR>
+
+
+sethandler <C-f> a:vim
+sethandler <C-b> a:vim
+sethandler <C-f> a:vim
+sethandler <C-b> a:vim
+sethandler <A-h> a:vim
+sethandler <A-j> a:vim
+sethandler <A-k> a:vim
+sethandler <A-l> a:vim

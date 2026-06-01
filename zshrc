@@ -216,7 +216,7 @@ PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 export BROWSER=firefox
 
 function venv () {
-    source ~/venv/bin/activate
+    source ~/venv/bin/activate  # commented out by conda initialize
 }
 
 function rescale() {
@@ -232,7 +232,7 @@ function bat_save() {
 }
 
 function bak() {
-    rsync -avhL --delete ~/backup/ /media/m/disk4s2/backup
+    rsync -avhL --delete ~/backup/ /run/media/m/disk4s2/backup
 }
 
 function turn_off_power_light() {
@@ -242,3 +242,25 @@ function turn_off_power_light() {
 export AWS_MFA=arn:aws:iam::091647877719:mfa/OnePlus
 
 # bat_save
+
+function pydata-book() {
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/m/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/m/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/m/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/m/miniconda3/bin:$PATH"
+    fi
+fi
+conda activate pydata-book
+unset __conda_setup
+# <<< conda initialize <<<
+}
+
+
+# opencode
+export PATH=/home/m/.opencode/bin:$PATH
