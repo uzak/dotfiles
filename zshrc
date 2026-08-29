@@ -1,5 +1,9 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":/home/m/.zsh/completions:"* ]]; then export FPATH="/home/m/.zsh/completions:$FPATH"; fi
 # If you come from bash you might have to change your $PATH.
 export PATH=$HOME/bin:/usr/local/bin:$PATH
+
+export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 export ZSH_DISABLE_COMPFIX=true
 
@@ -241,6 +245,20 @@ function turn_off_power_light() {
 
 export AWS_MFA=arn:aws:iam::091647877719:mfa/OnePlus
 
+function export_pass() {
+    prefix=${PASSWORD_STORE_DIR:-$HOME/.password-store}
+
+    target_file="/tmp/passwords_from_pass"
+    echo "Exporting passwords to $target_file"
+
+    for file in "$prefix"/**/*.gpg; do
+        file="${file/$prefix//}"
+        printf "%s\n" "Name: ${file%.*}" >> "$target_file"
+        pass "${file%.*}" >> "$target_file"
+        printf "\n\n" >> "$target_file"
+    done
+}
+
 # bat_save
 
 function pydata-book() {
@@ -262,5 +280,33 @@ unset __conda_setup
 }
 
 
-# opencode
-export PATH=/home/m/.opencode/bin:$PATH
+autoload -U add-zsh-hook
+
+_venv_auto() {
+  if [[ -n $VIRTUAL_ENV && ! -f "$VIRTUAL_ENV/../pyproject.toml" && $VIRTUAL_ENV != ~/.venvs/default ]]; then
+    deactivate 2>/dev/null
+  fi
+  if [[ -f .venv/bin/activate ]]; then
+    source .venv/bin/activate
+  elif [[ -z $VIRTUAL_ENV ]]; then
+    source ~/.venvs/default/bin/activate
+  fi
+}
+add-zsh-hook chpwd _venv_auto
+_venv_auto
+
+setopt PROMPT_SUBST
+
+
+venv_seg() {
+  [[ -z $VIRTUAL_ENV ]] && return
+  local n=${VIRTUAL_ENV:t}
+  [[ $n == .venv ]] && n=${VIRTUAL_ENV:h:t}
+  echo "(%F{cyan}$n%f) "
+}
+
+PROMPT='$(venv_seg)'"$PROMPT"
+
+export PATH=/home/m/.local/share/pipx/venvs/:$PATH
+source ~/.venvs/default/bin/activate
+. "/home/m/.deno/env"

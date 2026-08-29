@@ -1,6 +1,4 @@
 alias s="cd .."
-alias ss="cd ../.."
-alias sss="cd ../../.."
 alias rm="rm -f"
 #alias python="python3 -Wd -b"         # Wd = warnings default
 alias python="python3 -b"
@@ -87,3 +85,4 @@ alias ctags=ctags-exuberant
 alias mux=tmuxinator
 alias temp="watch -n 1 sensors"
 alias f=feedly
+alias firefox=firefox-esr

@@ -12,3 +12,5 @@
 .mypy_cache/
 
 __pycache__
+
+**/.claude/settings.local.json
