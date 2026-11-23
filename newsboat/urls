@@ -150,7 +150,7 @@ https://kamilkazani.substack.com/feed
 
 http://ratfactor.com/atom.xml
 
-https://medium.com/feed/@wilderko
+# https://medium.com/feed/@wilderko
 
 https://kracekumar.com/index.xml
 https://datagubbe.se/atom.xml
@@ -175,13 +175,13 @@ https://servis.idnes.cz/rss.aspx?idnov=4793
 https://mtlynch.io/index.xml
 https://successfulsoftware.net/feed/
 https://www.itsgoodtobeaman.com/feed
-https://feeds.buzzsprout.com/1068361.rss
-https://feeds.buzzsprout.com/1941285.rss
+# https://feeds.buzzsprout.com/1068361.rss king hall
+# https://feeds.buzzsprout.com/1941285.rss
 https://fangpenlin.com/feed.xml
 # https://www.youtube.com/feeds/videos.xml?channel_id=UCdfKbRkzM-SN3HPgPCX2AaQ   # Brian Suave
 
 # https://honzajavorek.cz/feed.xml        # junior.guru
-https://willspencerpod.substack.com/feed/
+# https://willspencerpod.substack.com/feed/
 https://www.thegrovestead.com/feed/     # Rory Groves
 https://shenviapologetics.com/feed/
 https://www.youtube.com/feeds/videos.xml?channel_id=UCYlUEQgfMiHucodgzGQrl7Q       # cost of glory
@@ -192,7 +192,7 @@ https://maximilian-schwarzmueller.com/articles/rss.xml
 https://nomoremrniceguy.com/feed/
 https://blog.jsbarretto.com/rss.xml
 
-https://blog.pkh.me/rss.xml
+# https://blog.pkh.me/rss.xml
 https://programmingpraxis.com/feed/
 https://www.sumsar.net/index.xml
 https://andregarzia.com/feeds/all.rss.xml
@@ -253,9 +253,17 @@ https://www.youtube.com/feeds/videos.xml?channel_id=UC8fYSaK9MMAvDmWIOZ2r1Yw    
 
 https://christopherkrapu.com/feed.xml
 
-https://experimentalhistory.substack.com/feed
+# https://experimentalhistory.substack.com/feed
 
 https://xabierlopez.co.uk/feed/
 
 # https://simonwillison.net/atom/everything/
 # https://www.petrhampl.com/feed/
+
+https://talkpython.fm/episodes/rss
+
+https://komando1.substack.com/feed
+
+https://www.pon.harvard.edu/blog/feed/
+
+https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA  # AI Engineer

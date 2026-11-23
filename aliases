@@ -86,3 +86,4 @@ alias mux=tmuxinator
 alias temp="watch -n 1 sensors"
 alias f=feedly
 alias firefox=firefox-esr
+alias c='claude --continue'

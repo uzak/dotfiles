@@ -11,7 +11,7 @@ Personal dotfiles (zsh/bash, vim/nvim, tmux, mutt/mbsync, newsboat, mpd/vimpc, i
 - `install.sh` is the single source of truth for what gets linked where. It first `rm`s the targets, then `ln -s`es files from `$HOME/repos/dotfiles` into `$HOME`. It is destructive and also sets up mpd, ssh/aws links (from Dropbox) and macOS gpg; don't run it casually.
 - Files in the repo are the live config (symlinked), so edit them here, not at the link target.
 - When adding a new config file, add both its `rm` and `ln -s` lines to `install.sh`.
-- `~/.claude/CLAUDE.md` is a symlink to the root `CLAUDE.md.global` (the user's global instructions). Don't put repo-specific notes there; they live in this file (`.claude/CLAUDE.md`).
+- `~/.claude/CLAUDE.md` is a symlink to `claude/CLAUDE.md` (the user's global instructions). Don't put repo-specific notes there; they live in this file (`.claude/CLAUDE.md`).
 - The repo is reached via both `~/Dropbox/repos/dotfiles` and `~/repos/dotfiles` (symlink created by `install.sh`).
 
 ## Per-machine / per-OS variants
