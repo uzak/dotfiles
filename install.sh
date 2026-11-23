@@ -45,7 +45,7 @@ ln -s $DOTFILES/tmux.conf ~/.tmux.conf
 ln -s $DOTFILES/ackrc ~/.ackrc
 ln -s $DOTFILES/psqlrc ~/.psqlrc
 mkdir -p ~/.claude
-ln -s $DOTFILES/CLAUDE.md ~/.claude/CLAUDE.md
+ln -s $DOTFILES/CLAUDE.md.global ~/.claude/CLAUDE.md
 ln -s $DOTFILES/ideavimrc ~/.ideavimrc
 mkdir -p ~/.newsboat
 ln -s $DOTFILES/newsboat/config.$(hostname -s) ~/.newsboat/config
