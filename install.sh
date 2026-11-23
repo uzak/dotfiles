@@ -22,6 +22,7 @@ rm -rf ~/.newsboat
 rm -f ~/.mpdconf
 rm -f ~/.vimpcrc
 rm -f ~/.psqlrc
+rm -f ~/.claude/CLAUDE.md
 rm -rf ~/.config/nvim
 rm -f ~/Library/Application\ Support/VSCodium/User/settings.json
 rm -f ~/.config/VSCodium/User/settings.json 
@@ -43,6 +44,8 @@ ln -s $DOTFILES/pystartup ~/.pystartup
 ln -s $DOTFILES/tmux.conf ~/.tmux.conf
 ln -s $DOTFILES/ackrc ~/.ackrc
 ln -s $DOTFILES/psqlrc ~/.psqlrc
+mkdir -p ~/.claude
+ln -s $DOTFILES/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s $DOTFILES/ideavimrc ~/.ideavimrc
 mkdir -p ~/.newsboat
 ln -s $DOTFILES/newsboat/config.$(hostname -s) ~/.newsboat/config
