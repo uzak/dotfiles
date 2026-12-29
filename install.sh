@@ -105,3 +105,6 @@ if [[ $OSTYPE == 'darwin'* ]]; then
     pkill -TERM gpg-agent
     echo test | gpg -e -r martin.uzak@mailbox.org | gpg -d
 fi
+
+mkdir ~/backup &&
+    ln -s ~/{Dropbox,Pictures,Music,Videos,Downloads} ~/backup
