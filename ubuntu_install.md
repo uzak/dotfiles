@@ -51,6 +51,7 @@
     sudo apt install -y pwgen
     sudo apt install -y hugo
     sudo apt install -y mpd mpc
+    sudo apt install -y yarnpkg  # for etymolog-ui
     sudo apt install docker.io docker-compose
     sudo usermod -a -G docker $USER
     sudo apt autoremove
@@ -75,7 +76,7 @@
 * uv: 
     curl -LsSf https://astral.sh/uv/install.sh | sh
     ~/.local/bin/uv venv ~/.venvs/default
-    uv pip install pathvalidate yt-dlp
+    uv pip install pathvalidate yt-dlp ply
 
 
 ### VimPC
