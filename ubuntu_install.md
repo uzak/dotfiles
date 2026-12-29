@@ -22,7 +22,6 @@
 
     LC_ALL=en_US.UTF-8
     EDITOR=vi
-    
 
 ## Basic tools
  
@@ -55,7 +54,7 @@
     sudo apt install docker.io docker-compose
     sudo usermod -a -G docker $USER
     sudo apt autoremove
-    
+
 ## Snap
 
     sudo snap install --classic codium
@@ -68,6 +67,7 @@
 
 * add fingerprint to the user
 * google-chrome
+* dropbox
 * zsh: sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 * dotfiles ~/repos/dotfiles/install.sh
 * vocalinux
