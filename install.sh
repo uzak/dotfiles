@@ -24,7 +24,6 @@ rm -f ~/.vimpcrc
 rm -f ~/.psqlrc
 rm -f ~/.claude/CLAUDE.md
 rm -rf ~/.claude/commands
-rm -rf ~/.config/nvim
 rm -f ~/Library/Application\ Support/VSCodium/User/settings.json
 rm -f ~/.config/VSCodium/User/settings.json 
 rm -rf ~/.ssh 
@@ -53,8 +52,6 @@ mkdir -p ~/.newsboat
 ln -s $DOTFILES/newsboat/config.$(hostname -s) ~/.newsboat/config
 ln -s $DOTFILES/newsboat/urls ~/.newsboat/urls
 ln -s $DOTFILES/ctags ~/.ctags
-mkdir -p ~/.config/nvim
-ln -s $DOTFILES/vim/vimrc ~/.config/nvim/init.vim
 if [[ $OSTYPE == 'darwin'* ]]; then
     ln -s $DOTFILES/VSCodium/settings.json ~/Library/Application\ Support/VSCodium/User/settings.json 
     ln -s $DOTFILES/Brewfile ~/.Brewfile

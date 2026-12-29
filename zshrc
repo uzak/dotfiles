@@ -149,8 +149,6 @@ export WORDCHARS='*?_-.[]~=&;!#$%^(){}<>:\"'\'
 zstyle ':completion:*' show-ambiguity true
 zstyle ':completion:*' show-ambiguity "$color[bg-white]"
 
-export EDITOR=nvim
-
 # open
 function o {
     dir=${1:-.}
@@ -195,8 +193,8 @@ autoload -U compinit
 compinit
 zstyle ':completion:*' menu select=2
 
-export PATH="/usr/lib/cargo/bin:$PATH"
-export PATH=$PATH:~/.cargo/bin
+#export PATH="/usr/lib/cargo/bin:$PATH"
+#export PATH=$PATH:~/.cargo/bin
 export PATH="$HOME/.local/bin:$PATH" # pip installs
 #export PATH=/opt/homebrew/Cellar/python@3.10/3.10.2/bin/:$PATH
 export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"   # for gnu-grep
@@ -282,18 +280,18 @@ unset __conda_setup
 
 autoload -U add-zsh-hook
 
-_venv_auto() {
-  if [[ -n $VIRTUAL_ENV && ! -f "$VIRTUAL_ENV/../pyproject.toml" && $VIRTUAL_ENV != ~/.venvs/default ]]; then
-    deactivate 2>/dev/null
-  fi
-  if [[ -f .venv/bin/activate ]]; then
-    source .venv/bin/activate
-  elif [[ -z $VIRTUAL_ENV ]]; then
-    source ~/.venvs/default/bin/activate
-  fi
-}
-add-zsh-hook chpwd _venv_auto
-_venv_auto
+# _venv_auto() {
+#   if [[ -n $VIRTUAL_ENV && ! -f "$VIRTUAL_ENV/../pyproject.toml" && $VIRTUAL_ENV != ~/.venvs/default ]]; then
+#     deactivate 2>/dev/null
+#   fi
+#   if [[ -f .venv/bin/activate ]]; then
+#     source .venv/bin/activate
+#   elif [[ -z $VIRTUAL_ENV ]]; then
+#     source ~/.venvs/default/bin/activate
+#   fi
+# }
+# add-zsh-hook chpwd _venv_auto
+# _venv_auto
 
 setopt PROMPT_SUBST
 
@@ -309,4 +307,4 @@ PROMPT='$(venv_seg)'"$PROMPT"
 
 export PATH=/home/m/.local/share/pipx/venvs/:$PATH
 source ~/.venvs/default/bin/activate
-. "/home/m/.deno/env"
+# . "/home/m/.deno/env"

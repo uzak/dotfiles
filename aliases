@@ -13,13 +13,8 @@ else
 fi
 alias tttd="ttt.py $HOME/Dropbox/work/codecool/tt_codecool_`date +%Y-%m`.txt -daily"
 
-alias vim=nvim
-alias vi=nvim
 
 alias feedly=newsboat
-
-alias lt="ls -lct"                      # override zsh/common-aliases
-alias ltr="ls -lctr"
 
 #alias passmenu=/usr/share/doc/pass/examples/dmenu/passmenu
 
@@ -45,8 +40,6 @@ unalias fd          # defined by the common-aliases zsh plugin
 alias dmesg="sudo dmesg -H"
 alias scp="scp -C"
 alias gqview=geeqie
-#alias ls=exa
-alias exa="exa -l"
 
 alias pytest="pytest -rsxfE"
 
@@ -58,11 +51,10 @@ if [[ $OSTYPE == darwin* ]]; then
     alias htop="TERM=iterm htop"
     alias fd="fd -H"
 else
-    alias fd=fdfind
+    # alias fd=fdfind
     alias ncal="ncal -M"
     # alias htop="TERM=linux htop"
     alias df='df -x"squashfs"'
-    alias ls="ls --color -N"
     #alias mplayer=mpv
     alias open=xdg-open
     #alias mpv=celluloid
@@ -79,7 +71,7 @@ alias m=make
 
 alias devops="cd ~/development/devops"
 alias Grep=grep
-alias htop="sudo htop"
+#alias htop="sudo htop"
 alias iotop="sudo sysctl -w kernel.task_delayacct=1; sudo iotop"
 alias ctags=ctags-exuberant
 alias mux=tmuxinator
@@ -87,3 +79,7 @@ alias temp="watch -n 1 sensors"
 alias f=feedly
 alias firefox=firefox-esr
 alias c='claude --continue'
+
+alias vim=nvim
+alias ls="exa -l"
+alias l="exa -l"

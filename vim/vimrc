@@ -67,8 +67,6 @@ Plug 'preservim/vimmarkdown'
 
 " Plug 'neoclide/coc.nvim', {'branch': 'release'}
 
-Plug 'preservim/vimux'
-
 call plug#end()
 
 " Install plugins the first time vim runs
@@ -130,6 +128,9 @@ set spelllang=en_us,de_at,sk,es
 
 " colorscheme paramount
 colorscheme zellner
+" orange cursor in vim (letter stays readable), terminal default on exit
+let &t_ti .= "\e]12;orange\x07"
+let &t_te .= "\e]112\x07"
 " colorscheme quiet
 " colorscheme morning
 
@@ -356,11 +357,6 @@ let g:netrw_banner = 0 " No header in dir mode
 let g:netrw_liststyle = 3 " Tree style
 
 inoremap <c-x><c-]> <c-]>
-
-map <Leader>vp :VimuxPromptCommand<CR>
-map <Leader>vl :VimuxRunLastCommand<CR>
-map <Leader>vi :VimuxInspectRunner<CR>
-map <Leader>vz :VimuxZoomRunner<CR>
 
 noremap <silent> <F8> :<C-u>NextWordy<cr>
 xnoremap <silent> <F8> :<C-u>NextWordy<cr>
