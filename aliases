@@ -80,6 +80,5 @@ alias f=feedly
 alias firefox=firefox-esr
 alias c='claude --continue'
 
-alias vim=nvim
 alias ls="exa -l"
 alias l="exa -l"

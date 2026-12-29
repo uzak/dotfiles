@@ -181,11 +181,6 @@ function dl_mp3 () {
     yt-dlp -f bestaudio -x --audio-format mp3 --audio-quality 320k --embed-thumbnail --add-metadata --postprocessor-args "-id3v2_version 3" $1
 }
 
-# unalias egrep
-# function egrep () {
-#     ggrep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox} -E "$@"
-# }
-
 export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
 
 fpath=(~/.zsh-completions $fpath)
@@ -193,10 +188,9 @@ autoload -U compinit
 compinit
 zstyle ':completion:*' menu select=2
 
-#export PATH="/usr/lib/cargo/bin:$PATH"
+export PATH="$PATH:/usr/lib/cargo/bin" # fd
 #export PATH=$PATH:~/.cargo/bin
 export PATH="$HOME/.local/bin:$PATH" # pip installs
-#export PATH=/opt/homebrew/Cellar/python@3.10/3.10.2/bin/:$PATH
 export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"   # for gnu-grep
 
 export LC_ALL=en_US.UTF-8
@@ -209,22 +203,8 @@ function vo() {
 export DOCKER_BUILDKIT=1
 export COMPOSE_DOCKER_CLI_BUILD=1
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
-
-export BROWSER=firefox
-
-function venv () {
-    source ~/venv/bin/activate  # commented out by conda initialize
-}
-
-function rescale() {
-    # gsettings set org.gnome.desktop.interface text-scaling-factor 1.1
-    gsettings set org.gnome.desktop.interface text-scaling-factor 1.2
-}
 
 function bat_save() {
     if [[ $OSTYPE == linux-gnu* ]]; then
@@ -259,42 +239,9 @@ function export_pass() {
 
 # bat_save
 
-function pydata-book() {
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/m/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/home/m/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/m/miniconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="/home/m/miniconda3/bin:$PATH"
-    fi
-fi
-conda activate pydata-book
-unset __conda_setup
-# <<< conda initialize <<<
-}
-
-
 autoload -U add-zsh-hook
 
-# _venv_auto() {
-#   if [[ -n $VIRTUAL_ENV && ! -f "$VIRTUAL_ENV/../pyproject.toml" && $VIRTUAL_ENV != ~/.venvs/default ]]; then
-#     deactivate 2>/dev/null
-#   fi
-#   if [[ -f .venv/bin/activate ]]; then
-#     source .venv/bin/activate
-#   elif [[ -z $VIRTUAL_ENV ]]; then
-#     source ~/.venvs/default/bin/activate
-#   fi
-# }
-# add-zsh-hook chpwd _venv_auto
-# _venv_auto
-
 setopt PROMPT_SUBST
-
 
 venv_seg() {
   [[ -z $VIRTUAL_ENV ]] && return
